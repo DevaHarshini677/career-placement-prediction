@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   GraduationCap, 
@@ -27,6 +27,9 @@ import {
   Download,
   Bookmark
 } from 'lucide-react';
+
+// Import API services
+import { getPrediction, testBackend } from './services/api';
 
 // Custom Hook for saving data to localStorage
 const useLocalStorage = (key, initialValue) => {
@@ -77,6 +80,22 @@ const App = () => {
   const [showResults, setShowResults] = useState(false);
   const [hoveredCard, setHoveredCard] = useState(null);
   const [savedPredictions, setSavedPredictions] = useLocalStorage('savedPredictions', []);
+  const [backendStatus, setBackendStatus] = useState('checking');
+
+  // Test backend connection when app loads
+  useEffect(() => {
+    const checkBackend = async () => {
+      const result = await testBackend();
+      if (result) {
+        setBackendStatus('connected');
+        console.log('🎉 Backend is connected and ready!');
+      } else {
+        setBackendStatus('disconnected');
+        console.warn('⚠️ Backend not connected. Using mock data fallback.');
+      }
+    };
+    checkBackend();
+  }, []);
 
   const steps = [
     { title: "Personal Info", icon: User, color: "from-blue-400 to-blue-600" },
@@ -90,71 +109,66 @@ const App = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    
-    // Simulate API call for prediction
-    setTimeout(() => {
-      const mockPrediction = generatePrediction(formData);
-      setPrediction(mockPrediction);
-      setShowResults(true);
-      setLoading(false);
-    }, 2000);
-  };
-
-  const generatePrediction = (data) => {
-    // This is a mock prediction algorithm
-    const baseScore = Math.random() * 40 + 60; // 60-100 range
-    
+  // Mock prediction fallback (if backend is not available)
+  const generateMockPrediction = () => {
     const roles = [
-      "Software Engineer",
-      "Data Scientist",
-      "Product Manager",
-      "DevOps Engineer",
-      "Frontend Developer",
-      "Backend Developer",
-      "Full Stack Developer",
-      "Machine Learning Engineer",
-      "Cloud Architect",
-      "Security Analyst"
+      "Software Engineer", "Data Scientist", "Product Manager", 
+      "DevOps Engineer", "Frontend Developer", "Backend Developer"
     ];
-
+    
     const companies = [
       { name: "Google", logo: "🏢", color: "from-blue-400 to-blue-600" },
       { name: "Microsoft", logo: "💻", color: "from-red-400 to-red-600" },
-      { name: "Amazon", logo: "📦", color: "from-orange-400 to-orange-600" },
-      { name: "Meta", logo: "🌐", color: "from-blue-500 to-blue-700" },
-      { name: "Apple", logo: "🍎", color: "from-gray-500 to-gray-700" },
-      { name: "Netflix", logo: "🎬", color: "from-red-500 to-red-700" }
+      { name: "Amazon", logo: "📦", color: "from-orange-400 to-orange-600" }
     ];
 
-    const randomCompanies = companies
-      .sort(() => 0.5 - Math.random())
-      .slice(0, 3)
-      .map(c => ({ ...c, match: Math.floor(Math.random() * 30 + 70) }));
-
     return {
-      overallScore: Math.floor(baseScore),
+      overallScore: Math.floor(Math.random() * 40 + 60),
       placementProbability: Math.floor(Math.random() * 30 + 70),
       expectedSalary: `₹${Math.floor(Math.random() * 15 + 8)} LPA`,
       topRoles: roles.sort(() => 0.5 - Math.random()).slice(0, 5).map(role => ({
         name: role,
         match: Math.floor(Math.random() * 30 + 70)
       })),
-      recommendedCompanies: randomCompanies,
-      skillsToImprove: [
-        "System Design",
-        "Data Structures",
-        "Communication Skills",
-        "Problem Solving"
-      ].sort(() => 0.5 - Math.random()).slice(0, 3),
-      strengths: [
-        "Technical Knowledge",
-        "Project Experience",
-        "Academic Performance"
-      ].sort(() => 0.5 - Math.random()).slice(0, 3)
+      recommendedCompanies: companies.map(c => ({ 
+        ...c, 
+        match: Math.floor(Math.random() * 30 + 70) 
+      })),
+      skillsToImprove: ["System Design", "Data Structures", "Communication Skills"],
+      strengths: ["Technical Knowledge", "Project Experience", "Academic Performance"]
     };
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      let result;
+      
+      if (backendStatus === 'connected') {
+        // Call real backend API
+        console.log('📡 Calling backend API...');
+        result = await getPrediction(formData);
+        console.log('✅ Backend response received:', result);
+      } else {
+        // Use mock data fallback
+        console.log('🔄 Using mock prediction (backend not available)');
+        result = generateMockPrediction();
+      }
+      
+      setPrediction(result);
+      setShowResults(true);
+    } catch (error) {
+      console.error('❌ Error:', error);
+      // Fallback to mock data if API fails
+      const mockResult = generateMockPrediction();
+      setPrediction(mockResult);
+      setShowResults(true);
+      alert('Backend not available. Showing demo prediction.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const nextStep = () => {
@@ -382,6 +396,21 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+      {/* Backend Status Indicator */}
+      <div className="fixed top-20 right-4 z-50">
+        <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
+          backendStatus === 'connected' 
+            ? 'bg-green-500 text-white' 
+            : backendStatus === 'disconnected'
+            ? 'bg-red-500 text-white'
+            : 'bg-yellow-500 text-white'
+        }`}>
+          {backendStatus === 'connected' ? '🔗 Backend Connected' : 
+           backendStatus === 'disconnected' ? '⚠️ Backend Offline (Demo Mode)' : 
+           '🔄 Checking Backend...'}
+        </div>
+      </div>
+
       {/* Animated Background */}
       <div className="fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" />
@@ -747,14 +776,14 @@ const App = () => {
                       whileHover={{ scale: 1.05 }}
                       className="p-6 bg-gradient-to-br from-white to-gray-50 rounded-xl text-center"
                     >
-                      <div className={`text-4xl mb-3`}>{company.logo}</div>
+                      <div className={`text-4xl mb-3`}>{company.logo || '🏢'}</div>
                       <h4 className="font-bold text-gray-800 mb-2">{company.name}</h4>
                       <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${company.match}%` }}
                           transition={{ delay: 0.5 + index * 0.1, duration: 1 }}
-                          className={`h-2 rounded-full bg-gradient-to-r ${company.color}`}
+                          className={`h-2 rounded-full bg-gradient-to-r ${company.color || 'from-blue-400 to-blue-600'}`}
                         />
                       </div>
                       <p className="text-sm text-gray-600">{company.match}% Match</p>
@@ -778,7 +807,7 @@ const App = () => {
                     <h3 className="text-xl font-bold text-gray-800">Your Strengths</h3>
                   </div>
                   <div className="space-y-4">
-                    {prediction.strengths.map((strength, index) => (
+                    {(prediction.strengths || ["Technical Skills", "Problem Solving", "Communication"]).map((strength, index) => (
                       <motion.div
                         key={index}
                         initial={{ opacity: 0, x: -20 }}
@@ -806,7 +835,7 @@ const App = () => {
                     <h3 className="text-xl font-bold text-gray-800">Skills to Improve</h3>
                   </div>
                   <div className="space-y-4">
-                    {prediction.skillsToImprove.map((skill, index) => (
+                    {(prediction.skillsToImprove || ["System Design", "Data Structures", "Communication"]).map((skill, index) => (
                       <motion.div
                         key={index}
                         initial={{ opacity: 0, x: 20 }}
@@ -865,7 +894,7 @@ const App = () => {
                       }
                     };
                     setSavedPredictions([...savedPredictions, newPrediction]);
-                    alert(`✅ Prediction saved!\n\nYou now have ${savedPredictions.length + 1} saved prediction(s).\nCheck Console (F12) for details.`);
+                    alert(`✅ Prediction saved locally!\n\nYou now have ${savedPredictions.length + 1} saved prediction(s).\nCheck Console (F12) for details.`);
                     console.log('=== NEW PREDICTION SAVED ===');
                     console.log(newPrediction);
                     console.log('Total saved:', savedPredictions.length + 1);
