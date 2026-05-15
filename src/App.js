@@ -24,8 +24,33 @@ import {
   MapPin,
   Calendar,
   Clock,
-  Download
+  Download,
+  Bookmark
 } from 'lucide-react';
+
+// Custom Hook for saving data to localStorage
+const useLocalStorage = (key, initialValue) => {
+  const [storedValue, setStoredValue] = useState(() => {
+    try {
+      const item = localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch (error) {
+      console.log(error);
+      return initialValue;
+    }
+  });
+
+  const setValue = (value) => {
+    try {
+      setStoredValue(value);
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return [storedValue, setValue];
+};
 
 const App = () => {
   const [formData, setFormData] = useState({
@@ -51,6 +76,7 @@ const App = () => {
   const [loading, setLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [hoveredCard, setHoveredCard] = useState(null);
+  const [savedPredictions, setSavedPredictions] = useLocalStorage('savedPredictions', []);
 
   const steps = [
     { title: "Personal Info", icon: User, color: "from-blue-400 to-blue-600" },
@@ -398,6 +424,25 @@ const App = () => {
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Get Started</span>
+                </motion.button>
+                
+                {/* Saved Predictions Button */}
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    alert(`📊 You have ${savedPredictions.length} saved prediction(s)!\n\nOpen Console (F12) to see details.`);
+                    console.log('=== SAVED PREDICTIONS ===');
+                    console.log(`Total: ${savedPredictions.length}`);
+                    console.log('Details:', savedPredictions);
+                    if (savedPredictions.length > 0) {
+                      console.log('Latest:', savedPredictions[savedPredictions.length - 1]);
+                    }
+                  }}
+                  className="px-4 py-2 bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-lg font-medium flex items-center space-x-2"
+                >
+                  <Bookmark className="w-4 h-4" />
+                  <span>Saved ({savedPredictions.length})</span>
                 </motion.button>
               </div>
             </div>
@@ -796,13 +841,39 @@ const App = () => {
                   <ArrowRight className="w-5 h-5" />
                   <span>Start Over</span>
                 </motion.button>
+                
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-white text-gray-700 rounded-xl font-medium flex items-center space-x-2"
+                  onClick={() => {
+                    const newPrediction = {
+                      id: Date.now(),
+                      date: new Date().toLocaleDateString(),
+                      time: new Date().toLocaleTimeString(),
+                      score: prediction.overallScore,
+                      probability: prediction.placementProbability,
+                      salary: prediction.expectedSalary,
+                      topRole: prediction.topRoles[0]?.name,
+                      topCompany: prediction.recommendedCompanies[0]?.name,
+                      strengths: prediction.strengths,
+                      skillsToImprove: prediction.skillsToImprove,
+                      formData: {
+                        name: formData.name,
+                        education: formData.education,
+                        skills: formData.skills,
+                        experience: formData.experience
+                      }
+                    };
+                    setSavedPredictions([...savedPredictions, newPrediction]);
+                    alert(`✅ Prediction saved!\n\nYou now have ${savedPredictions.length + 1} saved prediction(s).\nCheck Console (F12) for details.`);
+                    console.log('=== NEW PREDICTION SAVED ===');
+                    console.log(newPrediction);
+                    console.log('Total saved:', savedPredictions.length + 1);
+                  }}
+                  className="px-8 py-4 bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-xl font-medium flex items-center space-x-2"
                 >
                   <Download className="w-5 h-5" />
-                  <span>Download Report</span>
+                  <span>Save Prediction</span>
                 </motion.button>
               </motion.div>
             </motion.section>
