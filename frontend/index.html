@@ -3,130 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Student Placement Predictor</title>
+    <title>AI Placement Predictor</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
-        <!-- Header -->
+
         <header class="header">
             <div class="logo-container">
-                <i class="fas fa-graduation-cap logo-icon"></i>
+                <i class="fas fa-graduation-cap"></i>
                 <h1>AI Placement Predictor</h1>
             </div>
-            <p class="subtitle">Predict student placement with 90%+ accuracy</p>
+            <p>Estimate student placement outcomes using machine learning</p>
         </header>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Input Form -->
-            <div class="card form-card">
+        <main>
+            <section class="card">
                 <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
-                
+                <p>Enter your academic and professional details to predict your placement outcome.</p>
+
                 <form id="predictionForm">
-                    <div class="form-grid">
-                        <!-- Personal Info -->
-                        <div class="form-section">
-                            <h3>Personal Details</h3>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Personal Details</h3>
+
+                        <div class="form-grid">
                             <div class="form-group">
-                                <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+                                <label for="full_name">Full Name</label>
+                                <input type="text" id="full_name" name="full_name" placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
                                 <select id="gender" name="gender" required>
-                                    <option value="">Select Gender</option>
+                                    <option value="">Select gender</option>
                                     <option value="M">Male</option>
                                     <option value="F">Female</option>
                                 </select>
                             </div>
-                            
-                            <div class="form-group">
-                                <label for="specialisation"><i class="fas fa-briefcase"></i> Specialization</label>
-                                <select id="specialisation" name="specialisation" required>
-                                    <option value="">Select Specialization</option>
-                                    <option value="Mkt&Fin">Mkt & Fin</option>
-                                    <option value="Mkt&HR">Mkt & HR</option>
-                                </select>
-                            </div>
-                        </div>
 
-                        <!-- Academic Info -->
-                        <div class="form-section">
-                            <h3>Academic Details</h3>
                             <div class="form-group">
-                                <label for="ssc_p"><i class="fas fa-school"></i> SSC Percentage</label>
-                                <input type="number" id="ssc_p" name="ssc_p" step="0.01" min="0" max="100" placeholder="e.g., 85.5" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="ssc_b"><i class="fas fa-building"></i> SSC Board</label>
-                                <select id="ssc_b" name="ssc_b" required>
-                                    <option value="">Select Board</option>
-                                    <option value="Central">Central</option>
-                                    <option value="Others">Others</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="hsc_p"><i class="fas fa-school"></i> HSC Percentage</label>
-                                <input type="number" id="hsc_p" name="hsc_p" step="0.01" min="0" max="100" placeholder="e.g., 78.0" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="hsc_b"><i class="fas fa-building"></i> HSC Board</label>
-                                <select id="hsc_b" name="hsc_b" required>
-                                    <option value="">Select Board</option>
-                                    <option value="Central">Central</option>
-                                    <option value="Others">Others</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="hsc_s"><i class="fas fa-flask"></i> HSC Stream</label>
-                                <select id="hsc_s" name="hsc_s" required>
-                                    <option value="">Select Stream</option>
-                                    <option value="Science">Science</option>
-                                    <option value="Commerce">Commerce</option>
-                                    <option value="Arts">Arts</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Higher Education -->
-                        <div class="form-section">
-                            <h3>Higher Education</h3>
-                            <div class="form-group">
-                                <label for="degree_t"><i class="fas fa-graduation-cap"></i> Degree Type</label>
-                                <select id="degree_t" name="degree_t" required>
-                                    <option value="">Select Degree</option>
-                                    <option value="Sci&Tech">Sci & Tech</option>
-                                    <option value="Comm&Mgmt">Comm & Mgmt</option>
-                                    <option value="Others">Others</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="CGPA"><i class="fas fa-chart-line"></i> CGPA (out of 10)</label>
-                                <input type="number" id="CGPA" name="CGPA" step="0.01" min="0" max="10" placeholder="e.g., 7.5" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="mba_p"><i class="fas fa-chart-bar"></i> MBA Percentage</label>
-                                <input type="number" id="mba_p" name="mba_p" step="0.01" min="0" max="100" placeholder="e.g., 65.0" required>
-                            </div>
-                        </div>
-
-                        <!-- Skills & Experience -->
-                        <div class="form-section">
-                            <h3>Skills & Experience</h3>
-                            <div class="form-group">
-                                <label for="Skills"><i class="fas fa-code"></i> Skills Score (0-100)</label>
-                                <input type="number" id="Skills" name="Skills" step="0.01" min="0" max="100" placeholder="e.g., 80" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="Internships"><i class="fas fa-briefcase"></i> Internship Experience</label>
-                                <select id="Internships" name="Internships" required>
-                                    <option value="">Select</option>
+                                <label for="workex">Work Experience *</label>
+                                <select id="workex" name="workex" required>
+                                    <option value="">Select experience</option>
                                     <option value="Yes">Yes</option>
                                     <option value="No">No</option>
                                 </select>
@@ -134,122 +59,287 @@
                         </div>
                     </div>
 
+                    <div class="form-section">
+                        <h3><i class="fas fa-school"></i> School Education</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="ssc_p">10th Percentage *</label>
+                                <input type="number" id="ssc_p" name="ssc_p" min="0" max="100" step="0.01" placeholder="Example: 85.50" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="school_board">10th Board *</label>
+                                <select id="school_board" name="school_board" required>
+                                    <option value="">Select 10th board</option>
+                                    <option value="Central Board">Central Board</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-book"></i> Intermediate Education</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="hsc_p">Intermediate Percentage *</label>
+                                <input type="number" id="hsc_p" name="hsc_p" min="0" max="100" step="0.01" placeholder="Example: 90.00" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="intermediate_board">Intermediate Board *</label>
+                                <select id="intermediate_board" name="intermediate_board" required>
+                                    <option value="">Select Intermediate board</option>
+                                    <option value="Central Board">Central Board</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hsc_s">Intermediate Stream *</label>
+                                <select id="hsc_s" name="hsc_s" required>
+                                    <option value="">Select stream</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Commerce">Commerce</option>
+                                    <option value="Arts">Arts</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-university"></i> Degree Education</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="degree_name">Degree Name *</label>
+                                <select id="degree_name" name="degree_name" required>
+                                    <option value="">Select degree</option>
+                                    <option value="B.Tech / B.E.">B.Tech / B.E.</option>
+                                    <option value="B.Sc">B.Sc</option>
+                                    <option value="B.Com">B.Com</option>
+                                    <option value="BBA">BBA</option>
+                                    <option value="BCA">BCA</option>
+                                    <option value="BA">BA</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="degree_specialization">Degree Specialization *</label>
+                                <select id="degree_specialization" name="degree_specialization" required disabled>
+                                    <option value="">Select degree first</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="degree_p">Degree Percentage *</label>
+                                <input type="number" id="degree_p" name="degree_p" min="0" max="100" step="0.01" placeholder="Example: 82.50" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="degree_t">Degree Category (Model Input) *</label>
+                                <select id="degree_t" name="degree_t" required>
+                                    <option value="">Select category</option>
+                                    <option value="Sci&Tech">Science & Technology</option>
+                                    <option value="Comm&Mgmt">Commerce & Management</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p class="field-hint">
+                            Degree name and specialization are stored separately.
+                            Degree category is used by the prediction model.
+                        </p>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-book-open"></i> Higher Education</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="higher_education">Higher Education</label>
+                                <select id="higher_education" name="higher_education">
+                                    <option value="No higher studies">No higher studies</option>
+                                    <option value="M.Tech">M.Tech</option>
+                                    <option value="M.E.">M.E.</option>
+                                    <option value="M.Sc">M.Sc</option>
+                                    <option value="MCA">MCA</option>
+                                    <option value="MBA">MBA</option>
+                                    <option value="M.Com">M.Com</option>
+                                    <option value="MA">MA</option>
+                                    <option value="MS">MS</option>
+                                    <option value="PG Diploma">PG Diploma</option>
+                                    <option value="Ph.D.">Ph.D.</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="higher_education_specialization">Higher Education Specialization</label>
+                                <select id="higher_education_specialization" name="higher_education_specialization" disabled>
+                                    <option value="">Not applicable</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p class="field-hint">
+                            Select "No higher studies" if you have not pursued postgraduate or other higher education.
+                        </p>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-briefcase"></i> Experience & Assessment</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="etest_p">Employability Test Percentage *</label>
+                                <input type="number" id="etest_p" name="etest_p" min="0" max="100" step="0.01" placeholder="Example: 75.00" required>
+                            </div>
+                        </div>
+
+                        <p class="field-hint">
+                            MBA specialization and MBA percentage are no longer required by the prediction model.
+                        </p>
+                    </div>
+
                     <div class="form-actions">
-                        <button type="submit" class="btn-primary" id="predictBtn">
-                            <i class="fas fa-robot"></i> Predict Placement
+                        <button type="submit" id="predictBtn" class="btn-primary">
+                            <i class="fas fa-chart-line"></i> Predict Placement
                         </button>
-                        <button type="button" class="btn-secondary" id="resetBtn">
-                            <i class="fas fa-redo-alt"></i> Reset
+
+                        <button type="reset" id="resetBtn" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
                         </button>
-                        <button type="button" class="btn-example" id="exampleBtn">
-                            <i class="fas fa-file-import"></i> Load Example
+
+                        <button type="button" id="exampleBtn" class="btn-example">
+                            <i class="fas fa-flask"></i> Load Example
                         </button>
                     </div>
                 </form>
+            </section>
+
+            <div id="loadingSpinner" class="loading-spinner" style="display:none;">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Analyzing student details...</p>
             </div>
 
-            <!-- Results Card -->
-            <div class="card results-card" id="resultsCard" style="display: none;">
-                <h2><i class="fas fa-chart-pie"></i> Prediction Results</h2>
-                
-                <div class="result-badge" id="resultBadge">
-                    <!-- Dynamic content -->
-                </div>
-                
-                <div class="confidence-meter">
-                    <div class="meter-label">
-                        <span>Confidence Level</span>
-                        <span id="confidenceValue">0%</span>
-                    </div>
-                    <div class="meter-bar">
-                        <div class="meter-fill" id="confidenceFill" style="width: 0%"></div>
-                    </div>
-                    <div class="meter-level" id="confidenceLevel">-</div>
-                </div>
-                
-                <div class="recommendation-box" id="recommendationBox">
-                    <!-- Dynamic content -->
-                </div>
-                
-                <div class="input-summary" id="inputSummary">
-                    <!-- Dynamic content -->
-                </div>
-                
-                <div class="result-actions">
-                    <button class="btn-outline" onclick="newPrediction()">
-                        <i class="fas fa-plus-circle"></i> New Prediction
-                    </button>
-                    <button class="btn-outline" onclick="downloadReport()">
-                        <i class="fas fa-download"></i> Download Report
-                    </button>
-                </div>
-            </div>
-
-            <!-- Loading Spinner -->
-            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
-                <div class="spinner"></div>
-                <p>Analyzing student data...</p>
-            </div>
-
-            <!-- Error Message -->
-            <div class="error-message" id="errorMessage" style="display: none;">
+            <div id="errorMessage" class="error-message" style="display:none;">
                 <i class="fas fa-exclamation-circle"></i>
                 <span id="errorText"></span>
             </div>
-        </div>
 
-        <!-- Stats Section -->
-        <div class="stats-section">
-            <div class="stat-card">
-                <i class="fas fa-brain stat-icon"></i>
-                <div class="stat-info">
-                    <h3>Model Accuracy</h3>
-                    <p>90.7%</p>
-                </div>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-chart-line stat-icon"></i>
-                <div class="stat-info">
-                    <h3>F1 Score</h3>
-                    <p>93.5%</p>
-                </div>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-users stat-icon"></i>
-                <div class="stat-info">
-                    <h3>Training Data</h3>
-                    <p>215 Students</p>
-                </div>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-tachometer-alt stat-icon"></i>
-                <div class="stat-info">
-                    <h3>Response Time</h3>
-                    <p>< 100ms</p>
-                </div>
-            </div>
-        </div>
+            <section id="resultsCard" class="card results-card" style="display:none;">
+                <h2><i class="fas fa-chart-pie"></i> Prediction Results</h2>
 
-        <!-- Info Section -->
-        <div class="info-section">
-            <div class="info-card">
-                <i class="fas fa-lightbulb info-icon"></i>
-                <h3>How It Works</h3>
-                <p>Our AI model analyzes academic performance, skills, and experience to predict placement chances with high accuracy.</p>
-            </div>
-            <div class="info-card">
-                <i class="fas fa-chart-bar info-icon"></i>
-                <h3>Key Factors</h3>
-                <p>CGPA, Skills Score, Internship Experience, and MBA Percentage are the most influential factors.</p>
-            </div>
-            <div class="info-card">
-                <i class="fas fa-rocket info-icon"></i>
-                <h3>Get Started</h3>
-                <p>Fill in the student details and click "Predict Placement" to see the AI-powered prediction.</p>
-            </div>
-        </div>
+                <div id="resultBadge" class="result-badge"></div>
+
+                <div class="confidence-section">
+                    <h3>Placement Probability</h3>
+                    <div class="confidence-meter">
+                        <div id="confidenceFill" class="confidence-fill"></div>
+                    </div>
+                    <h2 id="confidenceValue">0%</h2>
+                    <p id="confidenceLevel"></p>
+                </div>
+
+                <div id="recommendationBox" class="recommendation-box"></div>
+
+                <div class="input-summary">
+                    <h3>Submitted Student Details</h3>
+                    <div id="inputSummary" class="summary-grid"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="newPredictionBtn" class="btn-secondary">
+                        <i class="fas fa-plus"></i> New Prediction
+                    </button>
+
+                    <button type="button" id="downloadReportBtn" class="btn-outline">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                </div>
+            </section>
+
+            <section class="card history-section" id="predictionHistorySection">
+                <h2><i class="fas fa-clock-rotate-left"></i> Prediction History</h2>
+                <p>Enter the email address used when submitting predictions to view the saved prediction records.</p>
+                <div class="history-search">
+                    <div class="form-group">
+                        <label for="historyEmail">Student Email</label>
+                        <input type="email" id="historyEmail" placeholder="Enter registered email" autocomplete="email">
+                    </div>
+                    <button type="button" id="historySearchBtn" class="btn-primary">
+                        <i class="fas fa-search"></i> View History
+                    </button>
+                </div>
+                <p id="historyLoading" class="history-status" style="display:none;">Loading prediction history...</p>
+                <p id="historyError" class="history-error" style="display:none;"></p>
+                <div id="historySummary" class="history-summary" style="display:none;"></div>
+                <div id="historyTableContainer" class="history-table-wrap" style="display:none;">
+                    <table class="history-table">
+                        <thead><tr><th>Prediction ID</th><th>Probability</th><th>Result</th><th>Date &amp; Time</th></tr></thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="stat-card">
+                    <h3 id="modelAccuracy">--</h3>
+                    <p>Model Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="modelF1">--</h3>
+                    <p>Placed Class F1 Score</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="datasetRecords">--</h3>
+                    <p>Training Dataset Records</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="placementRate">--</h3>
+                    <p>Dataset Placement Rate</p>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-card">
+                    <h3><i class="fas fa-cogs"></i> How It Works</h3>
+                    <p>
+                        The system uses a Random Forest machine learning model
+                        to estimate placement outcomes from academic and experience data.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-database"></i> Model Inputs</h3>
+                    <p>
+                        The prediction model uses 10 features from the original
+                        placement dataset.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Important Note</h3>
+                    <p>
+                        Predictions are estimates, not placement guarantees.
+                        Detailed degree and higher education fields are stored
+                        separately and do not currently influence the model.
+                        State Board is mapped to the dataset's "Others" category
+                        for prediction.
+                    </p>
+                </div>
+            </section>
+        </main>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

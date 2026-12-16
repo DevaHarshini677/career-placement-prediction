@@ -1,0 +1,34 @@
+{
+    "numerical_features": [
+        "ssc_p",
+        "hsc_p",
+        "degree_p",
+        "etest_p"
+    ],
+    "categorical_features": [
+        "gender",
+        "ssc_b",
+        "hsc_b",
+        "hsc_s",
+        "degree_t",
+        "workex"
+    ],
+    "all_features": [
+        "gender",
+        "ssc_p",
+        "ssc_b",
+        "hsc_p",
+        "hsc_b",
+        "hsc_s",
+        "degree_p",
+        "degree_t",
+        "workex",
+        "etest_p"
+    ],
+    "target_column": "status",
+    "classes": [
+        "Not Placed",
+        "Placed"
+    ],
+    "positive_class": "Placed"
+}

@@ -1,0 +1,29 @@
+{
+    "project_name": "AI-Based Student Placement Predictor",
+    "total_students": 215,
+    "placed_students": 148,
+    "not_placed_students": 67,
+    "placement_rate": 68.83720930232559,
+    "features_count": 10,
+    "features": [
+        "gender",
+        "ssc_p",
+        "ssc_b",
+        "hsc_p",
+        "hsc_b",
+        "hsc_s",
+        "degree_p",
+        "degree_t",
+        "workex",
+        "etest_p"
+    ],
+    "best_model": "Random Forest",
+    "cross_validation_f1": 0.9270588848902102,
+    "test_metrics": {
+        "accuracy": 0.8604651162790697,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1_score": 0.9,
+        "roc_auc": 0.8858974358974359
+    }
+}
