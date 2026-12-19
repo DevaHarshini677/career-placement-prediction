@@ -220,3 +220,17 @@ Machine Learning/AI Learner & Data Science Student
 - LinkedIn: https://linkedin.com/in/deva-harshini-gutta-746815374
 
 Real-time project involving machine learning, web design, cloud, and database integration.
+
+## Screenshots
+
+### Homepage
+
+![Homepage](screenshots/homepage.png)
+
+### Prediction Result
+
+![Prediction Result](screenshots/prediction-result.png)
+
+### Prediction History
+
+![Prediction History](screenshots/prediction_history.png)
