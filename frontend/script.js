@@ -1,6 +1,5 @@
 
-const API_BASE_URL = "http://127.0.0.1:5000";
-
+const API_BASE_URL = "https://career-placement-prediction.onrender.com";
 let latestPredictionData = null;
 let latestStudentData = null;
 let latestModelInfo = null;
